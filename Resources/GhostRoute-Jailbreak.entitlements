@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  仅用于「越狱设备自签/ TrollStore 安装」的构建，不要用于 App Store 提交。
+
+	  用途：让 GhostRoute 能写 /var/mobile/Library/GhostRoute/state.json，
+	  越狱插件 GhostRouteHook 再从该文件读取坐标并注入 CLLocationManager。
+
+	  在 project.yml 里临时加一行：
+	      CODE_SIGN_ENTITLEMENTS: Resources/GhostRoute-Jailbreak.entitlements
+	  然后用 ldid -S 或 TrollStore 重签即可（普通 Apple 开发者证书不接受这些键）。
+	-->
+	<key>com.apple.private.security.no-sandbox</key>
+	<true/>
+	<key>platform-application</key>
+	<true/>
+	<key>com.apple.security.exception.files.absolute-path.read-write</key>
+	<array>
+		<string>/var/mobile/Library/GhostRoute/</string>
+		<string>/var/jb/var/mobile/Library/GhostRoute/</string>
+	</array>
+</dict>
+</plist>

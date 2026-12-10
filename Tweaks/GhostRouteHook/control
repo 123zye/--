@@ -1,0 +1,9 @@
+Package: com.ghostroute.hook
+Name: GhostRoute Hook
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: 把 GhostRoute 的模拟坐标注入 CLLocationManager。仅用于自有设备上的开发测试。
+Maintainer: GhostRoute
+Author: GhostRoute
+Section: Tweaks
+Depends: mobilesubstrate
