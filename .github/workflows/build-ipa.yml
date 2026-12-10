@@ -1,0 +1,27 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen || true
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project GhostRoute.xcodeproj -target GhostRoute \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/GhostRoute.app Payload/
+          zip -qry GhostRoute-unsigned.ipa Payload
+          ls -lh GhostRoute-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GhostRoute-unsigned-ipa
+          path: GhostRoute-unsigned.ipa
